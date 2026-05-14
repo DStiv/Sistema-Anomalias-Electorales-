@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hallazgos Elecciones Colombia 2022</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <nav class="topbar" aria-label="Page sections">
+          <a href="#summary">Resumen</a>
+          <a href="#method">Método</a>
+          <a href="#assistant">Preguntar</a>
+          <a href="#review">Revisión</a>
+        </nav>
+        <div class="hero-copy">
+          <p class="eyebrow">Explicador electoral en lenguaje claro</p>
+          <h1>Qué encontró el modelo en los datos electorales de Colombia 2022</h1>
+          <p id="heroConclusion">Cargando hallazgos del proyecto...</p>
+        </div>
+      </header>
+
+      <section class="section" id="summary">
+        <div class="section-title">
+          <p class="eyebrow">Hallazgos clave</p>
+          <h2>La versión corta</h2>
+        </div>
+        <div class="finding-grid" id="findingGrid"></div>
+        <article class="note-card">
+          <h3>Interpretación importante</h3>
+          <p id="interpretationText"></p>
+        </article>
+      </section>
+
+      <section class="section split" id="method">
+        <div>
+          <div class="section-title">
+            <p class="eyebrow">Cómo llegamos a esto</p>
+            <h2>De archivos crudos a lista de revisión</h2>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <aside class="note-card">
+          <h3>Puntaje final</h3>
+          <p>
+            Cada puesto de votación recibió un puntaje de anomalía de 0 a 100.
+            La decisión final combina estadística robusta, contexto local y aprendizaje automático.
+          </p>
+          <div class="score-mix">
+            <span>30% MAD</span>
+            <span>30% Desviación local</span>
+            <span>40% Isolation Forest</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <p class="eyebrow">Métodos en lenguaje humano</p>
+          <h2>Por qué el modelo llegó a sus conclusiones</h2>
+        </div>
+        <div class="method-list" id="methodList"></div>
+      </section>
+
+      <section class="section split" id="assistant">
+        <div>
+          <div class="section-title">
+            <p class="eyebrow">Explicador tipo LLM</p>
+            <h2>Pregúntale al proyecto en lenguaje claro</h2>
+          </div>
+          <p class="lead">
+            Este asistente lee el resumen del proyecto, los metadatos del modelo,
+            los principales ejemplos y la guía de revisión, y responde sin lenguaje técnico innecesario.
+          </p>
+          <div class="ask-box">
+            <label for="questionInput">Tu pregunta</label>
+            <div class="ask-row">
+              <input
+                id="questionInput"
+                type="search"
+                placeholder="Ejemplo: ¿Esto prueba fraude?"
+              />
+              <button id="askButton" type="button">Explicar</button>
+            </div>
+          </div>
+          <div class="question-chips" id="questionChips"></div>
+        </div>
+        <article class="answer-card" aria-live="polite">
+          <h3>Respuesta</h3>
+          <p id="assistantAnswer">Elige una pregunta o escribe una propia.</p>
+        </article>
+      </section>
+
+      <section class="section" id="review">
+        <div class="section-title">
+          <p class="eyebrow">Prioridad de revisión humana</p>
+          <h2>Casos principales para revisar primero</h2>
+        </div>
+        <div class="examples" id="topExamples"></div>
+      </section>
+
+      <section class="section compact-section">
+        <div class="section-title">
+          <p class="eyebrow">Evidencia</p>
+          <h2>Los archivos fuente siguen disponibles</h2>
+        </div>
+        <div class="links" id="artifactLinks"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

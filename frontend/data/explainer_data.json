@@ -1,0 +1,566 @@
+{
+  "metadata": {
+    "training_rows": 12513,
+    "feature_count": 32,
+    "score_threshold": 94.7594,
+    "contamination": 0.02,
+    "anomalies": 258,
+    "anomaly_rate": 0.0206,
+    "quality_alerts": 23,
+    "statistical_alerts": 437,
+    "iforest_alerts": 251,
+    "max_score": 99.98,
+    "min_anomaly_score": 87.93
+  },
+  "methods": [
+    {
+      "name": "MAD",
+      "plain": "Busca valores alejados de la mediana nacional usando una medida robusta, menos sensible a casos extremos.",
+      "why": "Sirve para detectar participación, votos en blanco, votos nulos, votos no marcados o porcentajes por candidato inusualmente altos o bajos."
+    },
+    {
+      "name": "Desviación local",
+      "plain": "Compara cada puesto de votación con puestos cercanos del mismo municipio o departamento.",
+      "why": "Es útil porque el comportamiento electoral cambia por región; el contexto local hace más justa la comparación."
+    },
+    {
+      "name": "Isolation Forest",
+      "plain": "Aprende combinaciones de variables que hacen que un puesto sea fácil de separar del resto.",
+      "why": "Sirve para encontrar casos que quizá no son extremos en una sola variable, pero sí inusuales al mirar varias variables juntas."
+    }
+  ],
+  "signals": {
+    "mad_alerts": 251,
+    "local_alerts": 251,
+    "iforest_alerts": 251,
+    "quality_alerts": 23,
+    "top_mad_features": [
+      {
+        "feature": "proporción de votos no marcados",
+        "count": 167
+      },
+      {
+        "feature": "proporción de votos en blanco",
+        "count": 24
+      },
+      {
+        "feature": "proporción de votos por Enrique Gómez Martínez",
+        "count": 18
+      },
+      {
+        "feature": "porcentaje de votos nulos",
+        "count": 15
+      },
+      {
+        "feature": "porcentaje de abstención",
+        "count": 9
+      }
+    ],
+    "top_local_features": [
+      {
+        "feature": "porcentaje de votos no marcados",
+        "count": 46
+      },
+      {
+        "feature": "proporción de votos no marcados",
+        "count": 40
+      },
+      {
+        "feature": "proporción de votos en blanco",
+        "count": 26
+      },
+      {
+        "feature": "proporción de votos por Enrique Gómez Martínez",
+        "count": 19
+      },
+      {
+        "feature": "porcentaje de votos por candidatos",
+        "count": 19
+      }
+    ]
+  },
+  "departments": {
+    "by_count": [
+      {
+        "departamento": "ANTIOQUIA",
+        "total": 1159,
+        "anomalies": 43,
+        "rate": 0.0371,
+        "avg_score": 55.48,
+        "max_score": 99.98
+      },
+      {
+        "departamento": "CAUCA",
+        "total": 786,
+        "anomalies": 32,
+        "rate": 0.0407,
+        "avg_score": 63.89,
+        "max_score": 99.61
+      },
+      {
+        "departamento": "CHOCO",
+        "total": 419,
+        "anomalies": 21,
+        "rate": 0.0501,
+        "avg_score": 67.45,
+        "max_score": 99.96
+      },
+      {
+        "departamento": "VALLE",
+        "total": 1082,
+        "anomalies": 21,
+        "rate": 0.0194,
+        "avg_score": 48.2,
+        "max_score": 99.0
+      },
+      {
+        "departamento": "CALDAS",
+        "total": 307,
+        "anomalies": 18,
+        "rate": 0.0586,
+        "avg_score": 58.98,
+        "max_score": 99.69
+      },
+      {
+        "departamento": "NARIÑO",
+        "total": 905,
+        "anomalies": 18,
+        "rate": 0.0199,
+        "avg_score": 56.37,
+        "max_score": 99.82
+      },
+      {
+        "departamento": "TOLIMA",
+        "total": 460,
+        "anomalies": 13,
+        "rate": 0.0283,
+        "avg_score": 46.95,
+        "max_score": 98.65
+      },
+      {
+        "departamento": "META",
+        "total": 268,
+        "anomalies": 10,
+        "rate": 0.0373,
+        "avg_score": 44.46,
+        "max_score": 99.81
+      }
+    ],
+    "by_rate": [
+      {
+        "departamento": "CALDAS",
+        "total": 307,
+        "anomalies": 18,
+        "rate": 0.0586,
+        "avg_score": 58.98,
+        "max_score": 99.69
+      },
+      {
+        "departamento": "CHOCO",
+        "total": 419,
+        "anomalies": 21,
+        "rate": 0.0501,
+        "avg_score": 67.45,
+        "max_score": 99.96
+      },
+      {
+        "departamento": "LA GUAJIRA",
+        "total": 194,
+        "anomalies": 9,
+        "rate": 0.0464,
+        "avg_score": 47.52,
+        "max_score": 99.46
+      },
+      {
+        "departamento": "CAQUETA",
+        "total": 135,
+        "anomalies": 6,
+        "rate": 0.0444,
+        "avg_score": 53.7,
+        "max_score": 98.09
+      },
+      {
+        "departamento": "CAUCA",
+        "total": 786,
+        "anomalies": 32,
+        "rate": 0.0407,
+        "avg_score": 63.89,
+        "max_score": 99.61
+      },
+      {
+        "departamento": "AMAZONAS",
+        "total": 26,
+        "anomalies": 1,
+        "rate": 0.0385,
+        "avg_score": 58.46,
+        "max_score": 98.19
+      },
+      {
+        "departamento": "VICHADA",
+        "total": 53,
+        "anomalies": 2,
+        "rate": 0.0377,
+        "avg_score": 65.25,
+        "max_score": 98.44
+      },
+      {
+        "departamento": "META",
+        "total": 268,
+        "anomalies": 10,
+        "rate": 0.0373,
+        "avg_score": 44.46,
+        "max_score": 99.81
+      }
+    ]
+  },
+  "top_examples": [
+    {
+      "score_anomalia_0_100": 99.98,
+      "departamento": "ANTIOQUIA",
+      "municipio": "URRAO",
+      "codigo_puesto": "01283009915",
+      "puesto": "NENDO",
+      "participacion_pct": 0.087,
+      "voto_total": 18,
+      "total_censo": 207,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest",
+      "human_summary": "URRAO - NENDO obtuvo 99,98/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.96,
+      "departamento": "CHOCO",
+      "municipio": "QUIBDO",
+      "codigo_puesto": "17001249930",
+      "puesto": "SAN PEDRO CLAVER (MOJAUDO)",
+      "participacion_pct": 0.2581,
+      "voto_total": 32,
+      "total_censo": 124,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest",
+      "human_summary": "QUIBDO - SAN PEDRO CLAVER (MOJAUDO) obtuvo 99,96/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.85,
+      "departamento": "ANTIOQUIA",
+      "municipio": "FRONTINO",
+      "codigo_puesto": "01127009955",
+      "puesto": "PANTANOS",
+      "participacion_pct": 0.2295,
+      "voto_total": 14,
+      "total_censo": 61,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest",
+      "human_summary": "FRONTINO - PANTANOS obtuvo 99,85/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.82,
+      "departamento": "NARIÑO",
+      "municipio": "EL CHARCO",
+      "codigo_puesto": "23041009960",
+      "puesto": "PAMBILERO",
+      "participacion_pct": 0.0682,
+      "voto_total": 26,
+      "total_censo": 381,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos nulos; Isolation Forest",
+      "human_summary": "EL CHARCO - PAMBILERO obtuvo 99,82/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos nulos; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.81,
+      "departamento": "BOYACA",
+      "municipio": "CHITA",
+      "codigo_puesto": "07073009904",
+      "puesto": "EL EMPALME",
+      "participacion_pct": 3.5,
+      "voto_total": 7,
+      "total_censo": 2,
+      "razones_anomalia": "Calidad de datos: votos que superan el censo, abstenciones negativas; MAD alto en proporción de votos por Enrique Gómez Martínez; desviación local alta en proporción de votos por Enrique Gómez Martínez; Isolation Forest",
+      "human_summary": "CHITA - EL EMPALME obtuvo 99,81/100. Motivo principal: Calidad de datos: votos que superan el censo, abstenciones negativas; MAD alto en proporción de votos por Enrique Gómez Martínez; desviación local alta en proporción de votos por Enrique Gómez Martínez; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.81,
+      "departamento": "META",
+      "municipio": "SAN MARTIN DE LOS LLANOS",
+      "codigo_puesto": "52060009903",
+      "puesto": "BRISAS DEL MANACACIAS",
+      "participacion_pct": 0.3846,
+      "voto_total": 10,
+      "total_censo": 26,
+      "razones_anomalia": "MAD alto en porcentaje de votos por candidatos; desviación local alta en porcentaje de votos en blanco; Isolation Forest",
+      "human_summary": "SAN MARTIN DE LOS LLANOS - BRISAS DEL MANACACIAS obtuvo 99,81/100. Motivo principal: MAD alto en porcentaje de votos por candidatos; desviación local alta en porcentaje de votos en blanco; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.7,
+      "departamento": "META",
+      "municipio": "PUERTO RICO",
+      "codigo_puesto": "52049009930",
+      "puesto": "LINDOSA",
+      "participacion_pct": 0.3714,
+      "voto_total": 26,
+      "total_censo": 70,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest",
+      "human_summary": "PUERTO RICO - LINDOSA obtuvo 99,70/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest."
+    },
+    {
+      "score_anomalia_0_100": 99.69,
+      "departamento": "CALDAS",
+      "municipio": "AGUADAS",
+      "codigo_puesto": "09004009801",
+      "puesto": "CARCEL",
+      "participacion_pct": 0.475,
+      "voto_total": 19,
+      "total_censo": 40,
+      "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos por Ingrid Betancourt; Isolation Forest",
+      "human_summary": "AGUADAS - CARCEL obtuvo 99,69/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos por Ingrid Betancourt; Isolation Forest."
+    }
+  ],
+  "reports": {
+    "cleaning": "datos/limpios/reporte_calidad_datos.md",
+    "training": "datos/modelo/reporte_entrenamiento_anomalias.md",
+    "anomalies": "datos/modelo/anomalias_puestos.csv"
+  },
+  "plain_language": {
+    "main_conclusion": "El modelo revisó 12.513 puestos de votación y marcó 258 como inusuales (2,06%). Son puestos que se comportan distinto frente a los patrones esperados; esto no prueba fraude.",
+    "how_we_arrived": [
+      "Primero se limpiaron los archivos electorales originales: se normalizó la codificación, se repararon filas CSV dañadas, se revisaron duplicados y valores faltantes, y se marcaron registros de participación imposibles.",
+      "Luego cada puesto de votación se convirtió en indicadores sencillos: participación, abstención, votos en blanco, votos nulos, votos no marcados, participación por candidato, tamaño del censo electoral, concentración del voto y alertas de calidad.",
+      "Después se calcularon tres señales de anomalía: desviación robusta global con MAD, desviación local frente a puestos cercanos e Isolation Forest para detectar casos atípicos en varias variables al tiempo.",
+      "Por último, esas señales se combinaron en un puntaje de 0 a 100. Los puestos por encima del umbral aprendido, junto con registros con alertas graves de calidad, quedaron priorizados para revisión humana."
+    ],
+    "what_it_means": "Un puntaje alto significa que el puesto merece revisión porque es estadísticamente inusual. Por sí solo no identifica intención, fraude ni responsabilidad legal.",
+    "review_priority": "Conviene empezar por los registros donde coinciden los tres métodos, especialmente cuando la razón menciona alertas de calidad de la fuente, porcentajes inusuales de votos no marcados, en blanco o nulos, o votos que superan el censo."
+  },
+  "suggested_questions": [
+    {
+      "question": "¿Qué encontró el modelo?",
+      "answer": "El modelo revisó 12.513 puestos de votación y marcó 258 como inusuales (2,06%). Son puestos que se comportan distinto frente a los patrones esperados; esto no prueba fraude."
+    },
+    {
+      "question": "¿Por qué el modelo marcó un puesto?",
+      "answer": "Un puesto fue marcado cuando su puntaje combinado de anomalía fue alto o cuando tenía una alerta grave de calidad de datos. El puntaje combina MAD, desviación local frente a puestos comparables e Isolation Forest."
+    },
+    {
+      "question": "¿Esto prueba fraude?",
+      "answer": "Un puntaje alto significa que el puesto merece revisión porque es estadísticamente inusual. Por sí solo no identifica intención, fraude ni responsabilidad legal."
+    },
+    {
+      "question": "¿Por dónde debería empezar la revisión?",
+      "answer": "Empiece por las anomalías con mayor puntaje y por departamentos con más puestos marcados, como ANTIOQUIA (43 puestos), CAUCA (32 puestos), CHOCO (21 puestos). La interfaz muestra en lenguaje sencillo la razón de cada caso priorizado."
+    },
+    {
+      "question": "¿Qué tan estricto fue el modelo?",
+      "answer": "Isolation Forest usó una configuración de contaminación del 2%. El umbral final del puntaje fue 94,76/100."
+    }
+  ],
+  "llm_context": {
+    "system_prompt": "Eres un explicador cuidadoso de datos electorales para audiencia colombiana. Explica anomalías estadísticas en lenguaje claro. Nunca afirmes que se probó fraude. Distingue problemas de calidad de la fuente, casos atípicos estadísticos y conclusiones del modelo. Responde de forma breve usando únicamente los hechos del proyecto.",
+    "project_facts": {
+      "training_rows": 12513,
+      "feature_count": 32,
+      "score_threshold": 94.7594,
+      "contamination": 0.02,
+      "anomalies": 258,
+      "anomaly_rate": 0.0206,
+      "quality_alerts": 23,
+      "statistical_alerts": 437,
+      "iforest_alerts": 251,
+      "max_score": 99.98,
+      "min_anomaly_score": 87.93
+    },
+    "plain_language": {
+      "main_conclusion": "El modelo revisó 12.513 puestos de votación y marcó 258 como inusuales (2,06%). Son puestos que se comportan distinto frente a los patrones esperados; esto no prueba fraude.",
+      "how_we_arrived": [
+        "Primero se limpiaron los archivos electorales originales: se normalizó la codificación, se repararon filas CSV dañadas, se revisaron duplicados y valores faltantes, y se marcaron registros de participación imposibles.",
+        "Luego cada puesto de votación se convirtió en indicadores sencillos: participación, abstención, votos en blanco, votos nulos, votos no marcados, participación por candidato, tamaño del censo electoral, concentración del voto y alertas de calidad.",
+        "Después se calcularon tres señales de anomalía: desviación robusta global con MAD, desviación local frente a puestos cercanos e Isolation Forest para detectar casos atípicos en varias variables al tiempo.",
+        "Por último, esas señales se combinaron en un puntaje de 0 a 100. Los puestos por encima del umbral aprendido, junto con registros con alertas graves de calidad, quedaron priorizados para revisión humana."
+      ],
+      "what_it_means": "Un puntaje alto significa que el puesto merece revisión porque es estadísticamente inusual. Por sí solo no identifica intención, fraude ni responsabilidad legal.",
+      "review_priority": "Conviene empezar por los registros donde coinciden los tres métodos, especialmente cuando la razón menciona alertas de calidad de la fuente, porcentajes inusuales de votos no marcados, en blanco o nulos, o votos que superan el censo."
+    },
+    "methods": [
+      {
+        "name": "MAD",
+        "plain": "Busca valores alejados de la mediana nacional usando una medida robusta, menos sensible a casos extremos.",
+        "why": "Sirve para detectar participación, votos en blanco, votos nulos, votos no marcados o porcentajes por candidato inusualmente altos o bajos."
+      },
+      {
+        "name": "Desviación local",
+        "plain": "Compara cada puesto de votación con puestos cercanos del mismo municipio o departamento.",
+        "why": "Es útil porque el comportamiento electoral cambia por región; el contexto local hace más justa la comparación."
+      },
+      {
+        "name": "Isolation Forest",
+        "plain": "Aprende combinaciones de variables que hacen que un puesto sea fácil de separar del resto.",
+        "why": "Sirve para encontrar casos que quizá no son extremos en una sola variable, pero sí inusuales al mirar varias variables juntas."
+      }
+    ],
+    "signals": {
+      "mad_alerts": 251,
+      "local_alerts": 251,
+      "iforest_alerts": 251,
+      "quality_alerts": 23,
+      "top_mad_features": [
+        {
+          "feature": "proporción de votos no marcados",
+          "count": 167
+        },
+        {
+          "feature": "proporción de votos en blanco",
+          "count": 24
+        },
+        {
+          "feature": "proporción de votos por Enrique Gómez Martínez",
+          "count": 18
+        },
+        {
+          "feature": "porcentaje de votos nulos",
+          "count": 15
+        },
+        {
+          "feature": "porcentaje de abstención",
+          "count": 9
+        }
+      ],
+      "top_local_features": [
+        {
+          "feature": "porcentaje de votos no marcados",
+          "count": 46
+        },
+        {
+          "feature": "proporción de votos no marcados",
+          "count": 40
+        },
+        {
+          "feature": "proporción de votos en blanco",
+          "count": 26
+        },
+        {
+          "feature": "proporción de votos por Enrique Gómez Martínez",
+          "count": 19
+        },
+        {
+          "feature": "porcentaje de votos por candidatos",
+          "count": 19
+        }
+      ]
+    },
+    "top_examples": [
+      {
+        "score_anomalia_0_100": 99.98,
+        "departamento": "ANTIOQUIA",
+        "municipio": "URRAO",
+        "codigo_puesto": "01283009915",
+        "puesto": "NENDO",
+        "participacion_pct": 0.087,
+        "voto_total": 18,
+        "total_censo": 207,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest",
+        "human_summary": "URRAO - NENDO obtuvo 99,98/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.96,
+        "departamento": "CHOCO",
+        "municipio": "QUIBDO",
+        "codigo_puesto": "17001249930",
+        "puesto": "SAN PEDRO CLAVER (MOJAUDO)",
+        "participacion_pct": 0.2581,
+        "voto_total": 32,
+        "total_censo": 124,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest",
+        "human_summary": "QUIBDO - SAN PEDRO CLAVER (MOJAUDO) obtuvo 99,96/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.85,
+        "departamento": "ANTIOQUIA",
+        "municipio": "FRONTINO",
+        "codigo_puesto": "01127009955",
+        "puesto": "PANTANOS",
+        "participacion_pct": 0.2295,
+        "voto_total": 14,
+        "total_censo": 61,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest",
+        "human_summary": "FRONTINO - PANTANOS obtuvo 99,85/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos no marcados; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.82,
+        "departamento": "NARIÑO",
+        "municipio": "EL CHARCO",
+        "codigo_puesto": "23041009960",
+        "puesto": "PAMBILERO",
+        "participacion_pct": 0.0682,
+        "voto_total": 26,
+        "total_censo": 381,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos nulos; Isolation Forest",
+        "human_summary": "EL CHARCO - PAMBILERO obtuvo 99,82/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en porcentaje de votos nulos; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.81,
+        "departamento": "BOYACA",
+        "municipio": "CHITA",
+        "codigo_puesto": "07073009904",
+        "puesto": "EL EMPALME",
+        "participacion_pct": 3.5,
+        "voto_total": 7,
+        "total_censo": 2,
+        "razones_anomalia": "Calidad de datos: votos que superan el censo, abstenciones negativas; MAD alto en proporción de votos por Enrique Gómez Martínez; desviación local alta en proporción de votos por Enrique Gómez Martínez; Isolation Forest",
+        "human_summary": "CHITA - EL EMPALME obtuvo 99,81/100. Motivo principal: Calidad de datos: votos que superan el censo, abstenciones negativas; MAD alto en proporción de votos por Enrique Gómez Martínez; desviación local alta en proporción de votos por Enrique Gómez Martínez; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.81,
+        "departamento": "META",
+        "municipio": "SAN MARTIN DE LOS LLANOS",
+        "codigo_puesto": "52060009903",
+        "puesto": "BRISAS DEL MANACACIAS",
+        "participacion_pct": 0.3846,
+        "voto_total": 10,
+        "total_censo": 26,
+        "razones_anomalia": "MAD alto en porcentaje de votos por candidatos; desviación local alta en porcentaje de votos en blanco; Isolation Forest",
+        "human_summary": "SAN MARTIN DE LOS LLANOS - BRISAS DEL MANACACIAS obtuvo 99,81/100. Motivo principal: MAD alto en porcentaje de votos por candidatos; desviación local alta en porcentaje de votos en blanco; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.7,
+        "departamento": "META",
+        "municipio": "PUERTO RICO",
+        "codigo_puesto": "52049009930",
+        "puesto": "LINDOSA",
+        "participacion_pct": 0.3714,
+        "voto_total": 26,
+        "total_censo": 70,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest",
+        "human_summary": "PUERTO RICO - LINDOSA obtuvo 99,70/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos no marcados; Isolation Forest."
+      },
+      {
+        "score_anomalia_0_100": 99.69,
+        "departamento": "CALDAS",
+        "municipio": "AGUADAS",
+        "codigo_puesto": "09004009801",
+        "puesto": "CARCEL",
+        "participacion_pct": 0.475,
+        "voto_total": 19,
+        "total_censo": 40,
+        "razones_anomalia": "MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos por Ingrid Betancourt; Isolation Forest",
+        "human_summary": "AGUADAS - CARCEL obtuvo 99,69/100. Motivo principal: MAD alto en proporción de votos no marcados; desviación local alta en proporción de votos por Ingrid Betancourt; Isolation Forest."
+      }
+    ],
+    "suggested_questions": [
+      {
+        "question": "¿Qué encontró el modelo?",
+        "answer": "El modelo revisó 12.513 puestos de votación y marcó 258 como inusuales (2,06%). Son puestos que se comportan distinto frente a los patrones esperados; esto no prueba fraude."
+      },
+      {
+        "question": "¿Por qué el modelo marcó un puesto?",
+        "answer": "Un puesto fue marcado cuando su puntaje combinado de anomalía fue alto o cuando tenía una alerta grave de calidad de datos. El puntaje combina MAD, desviación local frente a puestos comparables e Isolation Forest."
+      },
+      {
+        "question": "¿Esto prueba fraude?",
+        "answer": "Un puntaje alto significa que el puesto merece revisión porque es estadísticamente inusual. Por sí solo no identifica intención, fraude ni responsabilidad legal."
+      },
+      {
+        "question": "¿Por dónde debería empezar la revisión?",
+        "answer": "Empiece por las anomalías con mayor puntaje y por departamentos con más puestos marcados, como ANTIOQUIA (43 puestos), CAUCA (32 puestos), CHOCO (21 puestos). La interfaz muestra en lenguaje sencillo la razón de cada caso priorizado."
+      },
+      {
+        "question": "¿Qué tan estricto fue el modelo?",
+        "answer": "Isolation Forest usó una configuración de contaminación del 2%. El umbral final del puntaje fue 94,76/100."
+      }
+    ]
+  }
+}

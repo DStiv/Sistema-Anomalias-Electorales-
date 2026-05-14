@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local servers, logs, and temporary validation screenshots
+*.log
+frontend/*smoke*.png
+frontend/dashboard-smoke*.png
+frontend/explainer-smoke*.png
+frontend/spanish-smoke*.png
+
+# Large election datasets and generated tables.
+# The project is reproducible from scripts once the source CSVs are placed in datos/.
+datos/**/*.csv
+datos/*.csv
+
+# Keep small documentation reports in datos/ if present.
+!datos/README.md
+!datos/**/README.md
+!datos/**/*.md
+
+# Deprecated heavy dashboard bundle; the app now uses explainer_data.json.
+frontend/data/dashboard_data.json
